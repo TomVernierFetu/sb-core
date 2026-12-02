@@ -1,0 +1,58 @@
+name: Build SB Core Library
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build, test, and generate local Maven repo
+        run: ./gradlew build publishAllPublicationsToMavenRepoRepository --no-daemon
+
+      - name: Publish Maven artifacts to maven branch
+        run: |
+          rm -rf /tmp/maven-publish && mkdir -p /tmp/maven-publish
+          cp -r build/maven-repo/* /tmp/maven-publish/
+          cd /tmp/maven-publish
+          git init -b maven
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: publish sb-core maven artifacts (${GITHUB_SHA::7})"
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" maven
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract tag patch notes
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: git for-each-ref --format='%(contents)' "refs/tags/${GITHUB_REF_NAME}" > release_notes.md
+
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/libs/*.jar
+          body_path: release_notes.md
+          prerelease: ${{ contains(github.ref_name, '-beta') || contains(github.ref_name, '-alpha') }}
