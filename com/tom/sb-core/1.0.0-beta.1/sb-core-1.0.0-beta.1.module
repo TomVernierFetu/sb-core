@@ -1,0 +1,123 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.tom",
+    "module": "sb-core",
+    "version": "1.0.0-beta.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sb-core-1.0.0-beta.1.jar",
+          "url": "sb-core-1.0.0-beta.1.jar",
+          "size": 44162,
+          "sha512": "fad160a56ca550f1b35c762a69b6b460ff6100651a9f75de27d3042bfcbc7b04ce3102449c6032e689141fe8a4da87e8ded619af7b6b67c398862b20ecd3ab66",
+          "sha256": "79315d09ea30e9f41e9f7022993259c55cb4bdc6bba773991888fabb940b4d38",
+          "sha1": "e91e34c8bfff01238de2bb05a1f5f14530becb56",
+          "md5": "96bcfd7d99b73707b46d776d878f30d7"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "net.fabricmc",
+          "module": "fabric-loader",
+          "version": {
+            "requires": "0.19.3"
+          }
+        },
+        {
+          "group": "net.fabricmc",
+          "module": "fabric-language-kotlin",
+          "version": {
+            "requires": "1.13.12+kotlin.2.4.0"
+          }
+        },
+        {
+          "group": "net.fabricmc.fabric-api",
+          "module": "fabric-api",
+          "version": {
+            "requires": "0.154.2+26.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sb-core-1.0.0-beta.1.jar",
+          "url": "sb-core-1.0.0-beta.1.jar",
+          "size": 44162,
+          "sha512": "fad160a56ca550f1b35c762a69b6b460ff6100651a9f75de27d3042bfcbc7b04ce3102449c6032e689141fe8a4da87e8ded619af7b6b67c398862b20ecd3ab66",
+          "sha256": "79315d09ea30e9f41e9f7022993259c55cb4bdc6bba773991888fabb940b4d38",
+          "sha1": "e91e34c8bfff01238de2bb05a1f5f14530becb56",
+          "md5": "96bcfd7d99b73707b46d776d878f30d7"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "sb-core-1.0.0-beta.1-sources.jar",
+          "url": "sb-core-1.0.0-beta.1-sources.jar",
+          "size": 9256,
+          "sha512": "4a6d2ac4ebc182fefb1a8f99be0ef788db12bfa25dbb74e3163a46e7ad619f1588367efaba5eda1f3a9087a13cecf326a6a61608984bcb82338680b29eaeeb70",
+          "sha256": "542dd6bf9eff04869308e46a2a8378cb7912ee2464fc68a1c36763709e3c37a6",
+          "sha1": "713a8d024a7d58a0bb5270901a55c7be2b124c01",
+          "md5": "dc3c22839ae93e5b4f6f624bd3238f0d"
+        }
+      ]
+    }
+  ]
+}
