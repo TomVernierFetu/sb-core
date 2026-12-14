@@ -14,6 +14,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class SbCoreTests {
@@ -109,5 +110,20 @@ class SbCoreTests {
         assertTrue(GitHubModUpdater.compareSemver("v1.8.0-beta.2", "1.8.0-beta.1+26.2") > 0)
         assertTrue(GitHubModUpdater.compareSemver("v1.8.0", "1.8.0-beta.2+26.2") > 0)
         assertEquals(0, GitHubModUpdater.compareSemver("v1.8.0+26.2", "1.8.0"))
+    }
+
+    @Test
+    fun `GitHubModUpdater selectJarAsset never falls back to mismatched MC version`() {
+        val json262Only = com.google.gson.JsonParser.parseString(
+            """{"assets":[{"name":"skykit-1.2.0-beta.3+26.2.jar"}]}"""
+        ).asJsonObject
+        assertNotNull(GitHubModUpdater.selectJarAsset(json262Only, "26.2"))
+        assertNull(GitHubModUpdater.selectJarAsset(json262Only, "26.3"))
+
+        val jsonBoth = com.google.gson.JsonParser.parseString(
+            """{"assets":[{"name":"skykit-1.2.0-beta.4+26.2.jar"},{"name":"skykit-1.2.0-beta.4+26.3.jar"}]}"""
+        ).asJsonObject
+        assertEquals("skykit-1.2.0-beta.4+26.3.jar", GitHubModUpdater.selectJarAsset(jsonBoth, "26.3")?.get("name")?.asString)
+        assertEquals("skykit-1.2.0-beta.4+26.2.jar", GitHubModUpdater.selectJarAsset(jsonBoth, "26.2")?.get("name")?.asString)
     }
 }

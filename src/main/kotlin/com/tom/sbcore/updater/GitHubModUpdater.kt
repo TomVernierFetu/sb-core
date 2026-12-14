@@ -20,6 +20,7 @@ class GitHubModUpdater(
 ) {
     companion object {
         private val atomTitleRegex = Regex("<title>([^<]+)</title>")
+        private val mcSuffixRegex = Regex("\\+\\d+\\.\\d+")
 
         fun isBetaTagName(tag: String): Boolean =
             tag.contains("-beta", ignoreCase = true) || tag.contains("-alpha", ignoreCase = true)
@@ -32,16 +33,23 @@ class GitHubModUpdater(
             return !isDraft && (includeBeta || !isBeta) && selectJarAsset(rel, mcTarget) != null
         }
 
+        // Sélectionne le .jar correspondant à mcTarget sans jamais retomber sur une autre version MC explicite
         fun selectJarAsset(release: JsonObject, mcTarget: String = "26.2"): JsonObject? {
             val assets = release.getAsJsonArray("assets") ?: return null
-            val list = assets.map { it.asJsonObject }
-            return list.firstOrNull { obj ->
-                val name = obj.get("name")?.asString.orEmpty()
-                name.endsWith(".jar") && !name.contains("-sources") && name.contains(mcTarget)
-            } ?: list.firstOrNull { obj ->
+            val jars = assets.map { it.asJsonObject }.filter { obj ->
                 val name = obj.get("name")?.asString.orEmpty()
                 name.endsWith(".jar") && !name.contains("-sources")
             }
+            val exactMatch = jars.firstOrNull { obj ->
+                val name = obj.get("name")?.asString.orEmpty()
+                name.contains("+$mcTarget") || name.contains("-$mcTarget") || name.contains(mcTarget)
+            }
+            if (exactMatch != null) return exactMatch
+
+            val hasExplicitMcSuffix = jars.any { obj ->
+                mcSuffixRegex.containsMatchIn(obj.get("name")?.asString.orEmpty())
+            }
+            return if (hasExplicitMcSuffix) null else jars.firstOrNull()
         }
 
         fun selectBestTag(tagsJson: String, includeBeta: Boolean): String? {
